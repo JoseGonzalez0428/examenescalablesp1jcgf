@@ -1,0 +1,13 @@
+<app-task-controls-component
+  (sortByComplete)="sortByCompletion()"
+  (sortByPriority)="sortByPriority()"
+  (showCompleted)="filterCompleted()"
+  (showPending)="filterPending()"
+  (showAll)="showAllTasks()"
+></app-task-controls-component>
+
+  <div class="container">
+      @for(task of tasks(); track task.title){
+      <app-task-card-component [task]="task"></app-task-card-component>
+      }
+  </div>

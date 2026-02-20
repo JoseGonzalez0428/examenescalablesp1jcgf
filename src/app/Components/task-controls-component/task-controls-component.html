@@ -1,0 +1,17 @@
+<div class="controls">
+    <button (click)="onButtonClick()">Ordenar por completadas</button>
+    <button (click)="sortByPriority.emit()">Ordenar por prioridad</button>
+    <hr>
+
+    <button (click)="showCompleted.emit()">
+        Mostrar completadas
+    </button>
+
+    <button (click)="showPending.emit()">
+        Mostrar pendientes
+    </button>
+
+    <button (click)="showAll.emit()">
+        Mostrar todas
+    </button>
+</div>

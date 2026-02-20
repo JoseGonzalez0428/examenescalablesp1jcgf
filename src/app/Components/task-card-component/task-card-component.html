@@ -1,0 +1,14 @@
+<div class="card">
+    <h3>{{task().title}}</h3>
+    
+    <p
+      [style.color]="
+        task().priority === 'High' ? 'red' :
+        task().priority === 'Medium' ? 'orange' :
+        'green'
+      ">
+        Priority: {{task().priority}}
+    </p>
+    
+    <p [class.completed]="task().completed">Completada: {{task().completed ? 'Sí' : 'No'}}</p>
+</div>

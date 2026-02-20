@@ -1,0 +1,29 @@
+<form class="form" [formGroup]="taskForm" (ngSubmit)="submit()">
+
+    <input type="text" placeholder="Task title" formControlName="title">
+
+    @if (taskForm.get('title')?.touched && taskForm.get('title')?.hasError('required')) {
+        <small id="titleError">
+            El título es obligatorio
+        </small>
+    }
+
+
+    <select formControlName="priority">
+        @for (priority of priorityOptions; track priority) {
+            <option [value]="priority">
+                {{priority}}
+            </option>
+        }
+    </select>
+
+    <label>
+        <input type="checkbox" formControlName="completed">
+        Completed
+    </label>
+
+    <button type="submit" [disabled]="taskForm.invalid">
+        Add Task
+    </button>
+
+</form>
